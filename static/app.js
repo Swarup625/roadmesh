@@ -1023,15 +1023,13 @@ async function stepPerception(reset) {
   const files = await ensureDatasetList();
   if (files.length > 0) {
     const fname = files[state.datasetIdx % files.length];
-    const imgUrl = `/api/perception/dataset/${encodeURIComponent(fname)}`;
+    const d = await (await fetch(`/api/perception/dataset/${encodeURIComponent(fname)}?frame_index=${state.percFrameIdx}`, { method: "POST" })).json();
+    const imgUrl = d.image_url || `/api/perception/dataset/${encodeURIComponent(fname)}`;
     const img = new Image();
-    img.src = imgUrl;
     const loadedPromise = new Promise((resolve) => { img.onload = resolve; img.onerror = resolve; });
-    const [d] = await Promise.all([
-      (await fetch(`/api/perception/dataset/${encodeURIComponent(fname)}?frame_index=${state.percFrameIdx}`, { method: "POST" })).json(),
-      loadedPromise,
-    ]);
-    state.uploadedImg = img;
+    img.src = imgUrl;
+    await loadedPromise;
+    state.uploadedImg = img.naturalWidth > 0 ? img : null;
     state.datasetIdx = (state.datasetIdx + 1) % files.length;
     state.percFrameIdx += 1;
     const main = d.detections[0];
@@ -1079,7 +1077,7 @@ function renderPerception(d) {
   const cv = $("perceptionCanvas"), ctx = cv.getContext("2d");
   ctx.fillStyle = P.bg; ctx.fillRect(0, 0, cv.width, cv.height);
   let sx = 1, sy = 1;
-  if (d.source_mode === "yolo_local" && state.uploadedImg && state.uploadedImg.complete) {
+  if (d.source_mode === "yolo_local" && state.uploadedImg && state.uploadedImg.complete && state.uploadedImg.naturalWidth > 0) {
     ctx.drawImage(state.uploadedImg, 0, 0, cv.width, cv.height);
     sx = cv.width / (d.image_width || cv.width);
     sy = cv.height / (d.image_height || cv.height);
