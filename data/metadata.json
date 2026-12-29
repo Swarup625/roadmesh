@@ -1,0 +1,161 @@
+{
+  "scenarios": [
+    {
+      "key": "blind_curve_truck",
+      "title": "Stationary Truck Beyond Blind Curve",
+      "description": "Heavy breakdown occupying lane immediately after a hill/curve crest with severely restricted sightline.",
+      "hazard_type": "stationary_vehicle",
+      "severity": "CRITICAL",
+      "road_id": 1,
+      "road_length_m": 320.0,
+      "hazard_station_m": 240.0,
+      "source_station_m": 248.0,
+      "helper_station_m": 130.0,
+      "vehicle_start_m": 0.0,
+      "vehicle_speed_kmh": 72.0,
+      "posted_speed_limit_kmh": 60.0,
+      "local_visibility_m": 48.0,
+      "road_friction_mu": 0.68,
+      "surface_label": "Dry Rural Asphalt",
+      "hazard_detection_time_s": 0.4,
+      "ttl_seconds": 14.0,
+      "confidence": 0.94,
+      "direction": 1,
+      "has_blind_curve": true,
+      "curve_start_m": 175.0
+    },
+    {
+      "key": "village_pedestrian",
+      "title": "Pedestrian Crossing Village Road",
+      "description": "Unmarked village crossing obscured by roadside vegetation and parked two-wheelers.",
+      "hazard_type": "pedestrian_crossing",
+      "severity": "HIGH",
+      "road_id": 2,
+      "road_length_m": 280.0,
+      "hazard_station_m": 205.0,
+      "source_station_m": 210.0,
+      "helper_station_m": 110.0,
+      "vehicle_start_m": 0.0,
+      "vehicle_speed_kmh": 55.0,
+      "posted_speed_limit_kmh": 40.0,
+      "local_visibility_m": 42.0,
+      "road_friction_mu": 0.65,
+      "surface_label": "Village Tar Road",
+      "hazard_detection_time_s": 0.4,
+      "ttl_seconds": 12.0,
+      "confidence": 0.89,
+      "direction": 1,
+      "has_blind_curve": false,
+      "curve_start_m": 160.0
+    },
+    {
+      "key": "animal_highway",
+      "title": "Animal Crossing Rural Highway",
+      "description": "Cattle herd entering unlit rural highway corridor during dusk with low visual contrast.",
+      "hazard_type": "animal_crossing",
+      "severity": "HIGH",
+      "road_id": 3,
+      "road_length_m": 340.0,
+      "hazard_station_m": 255.0,
+      "source_station_m": 262.0,
+      "helper_station_m": 135.0,
+      "vehicle_start_m": 0.0,
+      "vehicle_speed_kmh": 78.0,
+      "posted_speed_limit_kmh": 65.0,
+      "local_visibility_m": 52.0,
+      "road_friction_mu": 0.66,
+      "surface_label": "Rural Highway (Dusk)",
+      "hazard_detection_time_s": 0.4,
+      "ttl_seconds": 14.0,
+      "confidence": 0.91,
+      "direction": 1,
+      "has_blind_curve": false,
+      "curve_start_m": 160.0
+    },
+    {
+      "key": "wet_obstruction",
+      "title": "Obstruction on Wet Low-Friction Road",
+      "description": "Fallen debris on rain-slicked rural ghat stretch where stopping distance increases sharply.",
+      "hazard_type": "road_obstruction",
+      "severity": "CRITICAL",
+      "road_id": 4,
+      "road_length_m": 310.0,
+      "hazard_station_m": 230.0,
+      "source_station_m": 238.0,
+      "helper_station_m": 122.0,
+      "vehicle_start_m": 0.0,
+      "vehicle_speed_kmh": 68.0,
+      "posted_speed_limit_kmh": 50.0,
+      "local_visibility_m": 45.0,
+      "road_friction_mu": 0.38,
+      "surface_label": "Wet Low-Friction Asphalt",
+      "hazard_detection_time_s": 0.4,
+      "ttl_seconds": 14.0,
+      "confidence": 0.93,
+      "direction": 1,
+      "has_blind_curve": true,
+      "curve_start_m": 165.0
+    }
+  ],
+  "channels": {
+    "clear": {
+      "name": "clear",
+      "direct_pdr": 0.92,
+      "relay_hop_pdr": 0.9,
+      "base_latency_ms": 110.0
+    },
+    "obstructed": {
+      "name": "obstructed",
+      "direct_pdr": 0.35,
+      "relay_hop_pdr": 0.88,
+      "base_latency_ms": 140.0
+    },
+    "severe": {
+      "name": "severe",
+      "direct_pdr": 0.1,
+      "relay_hop_pdr": 0.7,
+      "base_latency_ms": 185.0
+    },
+    "direct_outage": {
+      "name": "direct_outage",
+      "direct_pdr": 0.0,
+      "relay_hop_pdr": 0.85,
+      "base_latency_ms": 145.0
+    },
+    "relay_failure": {
+      "name": "relay_failure",
+      "direct_pdr": 0.4,
+      "relay_hop_pdr": 0.0,
+      "base_latency_ms": 130.0
+    }
+  },
+  "vehicle_profiles": {
+    "car": {
+      "label": "Passenger Car",
+      "reaction_time_s": 1.5,
+      "friction_multiplier": 1.0,
+      "buffer_m": 8.0
+    },
+    "two_wheeler": {
+      "label": "Two-Wheeler",
+      "reaction_time_s": 1.35,
+      "friction_multiplier": 0.82,
+      "buffer_m": 10.0
+    },
+    "heavy_truck": {
+      "label": "Heavy Truck",
+      "reaction_time_s": 1.8,
+      "friction_multiplier": 0.68,
+      "buffer_m": 14.0
+    }
+  },
+  "packet_size_bytes": 31,
+  "perception_status": {
+    "cv2_available": true,
+    "ultralytics_available": true,
+    "device": "cpu",
+    "model_path": "yolov8n.pt",
+    "mode": "yolo_local",
+    "install_hint": null
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "blind_curve_truck": {
+    "image_resolution": "1280x720",
+    "jpeg_source": "synthetic_720p_jpeg_q80_measured",
+    "binary_semantic": {
+      "bytes": 31,
+      "hex": "01 00 00 00 01 01 00 01 01 43 70 00 00 03 02 24 B8 3F F4 00 00 00 00 00 00 36 B0 00 00 3F 09"
+    },
+    "json_semantic": {
+      "bytes": 245,
+      "reduction_pct": 87.3469,
+      "compression_ratio": 7.9
+    },
+    "jpeg_image": {
+      "bytes": 17284,
+      "reduction_pct": 99.8206,
+      "compression_ratio": 557.55
+    },
+    "raw_rgb_image": {
+      "bytes": 2764800,
+      "reduction_pct": 99.9989,
+      "compression_ratio": 89187.1
+    },
+    "decoded_event": {
+      "event_id": 1,
+      "hazard_type": "stationary_vehicle",
+      "road_id": 1,
+      "direction": 1,
+      "hazard_station_m": 240.0,
+      "severity": "CRITICAL",
+      "confidence": 0.94,
+      "timestamp": 1.25,
+      "ttl_seconds": 14.0,
+      "verification_state": "confirmed",
+      "hop_count": 0,
+      "flags": 0,
+      "version": 1
+    },
+    "airtime_sf7_ms": 71.936,
+    "airtime_sf9_ms": 246.784,
+    "airtime_sf12_ms": 1810.432,
+    "security_note": "CRC-16/CCITT detects accidental transmission corruption only; it is NOT cryptographic authentication."
+  },
+  "village_pedestrian": {
+    "image_resolution": "1280x720",
+    "jpeg_source": "synthetic_720p_jpeg_q80_measured",
+    "binary_semantic": {
+      "bytes": 31,
+      "hex": "01 00 00 00 01 02 00 02 01 43 4D 00 00 02 02 22 C4 3F F4 00 00 00 00 00 00 2E E0 00 00 8A AF"
+    },
+    "json_semantic": {
+      "bytes": 242,
+      "reduction_pct": 87.1901,
+      "compression_ratio": 7.81
+    },
+    "jpeg_image": {
+      "bytes": 17284,
+      "reduction_pct": 99.8206,
+      "compression_ratio": 557.55
+    },
+    "raw_rgb_image": {
+      "bytes": 2764800,
+      "reduction_pct": 99.9989,
+      "compression_ratio": 89187.1
+    },
+    "decoded_event": {
+      "event_id": 1,
+      "hazard_type": "pedestrian_crossing",
+      "road_id": 2,
+      "direction": 1,
+      "hazard_station_m": 205.0,
+      "severity": "HIGH",
+      "confidence": 0.89,
+      "timestamp": 1.25,
+      "ttl_seconds": 12.0,
+      "verification_state": "confirmed",
+      "hop_count": 0,
+      "flags": 0,
+      "version": 1
+    },
+    "airtime_sf7_ms": 71.936,
+    "airtime_sf9_ms": 246.784,
+    "airtime_sf12_ms": 1810.432,
+    "security_note": "CRC-16/CCITT detects accidental transmission corruption only; it is NOT cryptographic authentication."
+  },
+  "animal_highway": {
+    "image_resolution": "1280x720",
+    "jpeg_source": "synthetic_720p_jpeg_q80_measured",
+    "binary_semantic": {
+      "bytes": 31,
+      "hex": "01 00 00 00 01 03 00 03 01 43 7F 00 00 02 02 23 8C 3F F4 00 00 00 00 00 00 36 B0 00 00 C6 CD"
+    },
+    "json_semantic": {
+      "bytes": 238,
+      "reduction_pct": 86.9748,
+      "compression_ratio": 7.68
+    },
+    "jpeg_image": {
+      "bytes": 17284,
+      "reduction_pct": 99.8206,
+      "compression_ratio": 557.55
+    },
+    "raw_rgb_image": {
+      "bytes": 2764800,
+      "reduction_pct": 99.9989,
+      "compression_ratio": 89187.1
+    },
+    "decoded_event": {
+      "event_id": 1,
+      "hazard_type": "animal_crossing",
+      "road_id": 3,
+      "direction": 1,
+      "hazard_station_m": 255.0,
+      "severity": "HIGH",
+      "confidence": 0.91,
+      "timestamp": 1.25,
+      "ttl_seconds": 14.0,
+      "verification_state": "confirmed",
+      "hop_count": 0,
+      "flags": 0,
+      "version": 1
+    },
+    "airtime_sf7_ms": 71.936,
+    "airtime_sf9_ms": 246.784,
+    "airtime_sf12_ms": 1810.432,
+    "security_note": "CRC-16/CCITT detects accidental transmission corruption only; it is NOT cryptographic authentication."
+  },
+  "wet_obstruction": {
+    "image_resolution": "1280x720",
+    "jpeg_source": "synthetic_720p_jpeg_q80_measured",
+    "binary_semantic": {
+      "bytes": 31,
+      "hex": "01 00 00 00 01 04 00 04 01 43 66 00 00 03 02 24 54 3F F4 00 00 00 00 00 00 36 B0 00 00 06 2D"
+    },
+    "json_semantic": {
+      "bytes": 243,
+      "reduction_pct": 87.2428,
+      "compression_ratio": 7.84
+    },
+    "jpeg_image": {
+      "bytes": 17284,
+      "reduction_pct": 99.8206,
+      "compression_ratio": 557.55
+    },
+    "raw_rgb_image": {
+      "bytes": 2764800,
+      "reduction_pct": 99.9989,
+      "compression_ratio": 89187.1
+    },
+    "decoded_event": {
+      "event_id": 1,
+      "hazard_type": "road_obstruction",
+      "road_id": 4,
+      "direction": 1,
+      "hazard_station_m": 230.0,
+      "severity": "CRITICAL",
+      "confidence": 0.93,
+      "timestamp": 1.25,
+      "ttl_seconds": 14.0,
+      "verification_state": "confirmed",
+      "hop_count": 0,
+      "flags": 0,
+      "version": 1
+    },
+    "airtime_sf7_ms": 71.936,
+    "airtime_sf9_ms": 246.784,
+    "airtime_sf12_ms": 1810.432,
+    "security_note": "CRC-16/CCITT detects accidental transmission corruption only; it is NOT cryptographic authentication."
+  }
+}
