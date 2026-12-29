@@ -450,10 +450,10 @@ def build_deck() -> Path:
         s3, 0.6, 1.35, 5.88, 5.32,
         "Cooperative LoRaMesh Architecture",
         [
-            "Mode A — Local Only: no wireless link; approaching vehicle warns only inside sightline (48 m).",
-            "Mode B — Direct LoRa: Source Node broadcasts 31-byte alerts directly (vulnerable to curve obstruction).",
-            "Mode C — Cooperative: a curve-apex Helper Relay forwards alerts when the direct link drops.",
-            "Relevance filter drops expired (TTL), wrong-road, opposing-direction, passed, and duplicate alerts.",
+            "Novel, open-source cooperative protocol inspired by our LoRaMesh testbed (github.com/Swarup625/LoRaMesh).",
+            "Mode A — Local Only: no wireless link; vehicle warns only inside sightline (48 m).",
+            "Mode B — Direct LoRa: Source broadcasts 31B alerts directly (vulnerable to curve obstruction).",
+            "Mode C — Cooperative: curve-apex Helper Relay forwards alerts; relevance filter drops stale/dup packets.",
         ],
         warm=False,
     )
