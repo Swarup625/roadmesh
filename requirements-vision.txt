@@ -1,0 +1,4 @@
+# Optional local computer vision dependencies (install for live webcam / video YOLO inference)
+# For CUDA GPU acceleration (e.g., RTX 3050 6GB), install PyTorch with CUDA first from https://pytorch.org
+opencv-python>=4.9.0
+ultralytics>=8.1.0

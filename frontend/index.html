@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoadMesh — Rural Road Safety Intelligence</title>
+  <link rel="stylesheet" href="/static/styles.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- DEEP FOREST COLLAPSIBLE SIDEBAR (Trinode-AI Shell) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-emblem">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FFFDF9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+            <circle cx="12" cy="12" r="2.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">RoadMesh</div>
+          <div class="brand-sub">COOPERATIVE SAFETY</div>
+        </div>
+        <button class="sidebar-toggle" id="btnToggleSidebar" title="Collapse sidebar" aria-label="Collapse sidebar">«</button>
+      </div>
+
+      <nav class="sidebar-nav" role="tablist">
+        <button class="nav-item active" data-tab="sim">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M3 13l4-8h10l4 8v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-2H7v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Live Simulation</span>
+        </button>
+        <button class="nav-item" data-tab="perception">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>AI Perception</span>
+        </button>
+        <button class="nav-item" data-tab="comms">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M5 12.5a7 7 0 0114 0M8.5 16a3.5 3.5 0 017 0M12 19h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Comms Monitor</span>
+        </button>
+        <button class="nav-item" data-tab="eval">
+          <svg viewBox="0 0 24 24" class="nav-icon"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Evaluation Lab</span>
+        </button>
+        <button class="nav-item" data-tab="arch">
+          <svg viewBox="0 0 24 24" class="nav-icon"><rect x="3" y="4" width="7" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="4" width="7" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="8.5" y="14" width="7" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 7h4M12 10v4" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Architecture</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-meta">
+          <div class="footer-title">IITM CoERS Hackathon</div>
+          <div class="footer-sub">IN 865–867 MHz · v1.0</div>
+        </div>
+        <button class="refresh-btn" id="btnQuickRerun" title="Re-run simulation" aria-label="Re-run simulation">↻</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT COLUMN: STICKY TOPBAR + WORKSPACE -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="globalSearch" placeholder="Jump to scenario (truck, pedestrian, animal, wet)…" />
+        </div>
+        <div class="topbar-right">
+          <span class="date-label" id="todayLabel">Tue, 29 Dec, 2026</span>
+          <button class="icon-btn" id="btnAlerts" title="Safety Notices" aria-label="Safety Notices">
+            🔔<span class="notif-dot"></span>
+          </button>
+          <button class="icon-btn" id="btnTheme" title="Toggle light / dark theme" aria-label="Toggle theme">☾</button>
+          <div class="user-pill">
+            <span class="user-avatar">OS</span>
+            <span class="user-role">Omm Swarup</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <div>
+            <h1 id="pageTitle">Cooperative Road Safety Intelligence</h1>
+            <p class="page-subtitle">See beyond the line of sight. Communicate beyond cellular coverage.</p>
+          </div>
+          <div class="governance-pill">
+            🛡 Simulation Mode Only · Not Validated for Real Driving
+          </div>
+        </div>
+
+        <!-- TAB 1: LIVE SIMULATION -->
+        <section id="tab-sim" class="tab-panel active">
+          <!-- 6 TRINODE-STYLE KPI CARDS -->
+          <div class="kpi-grid">
+            <div class="kpi-card accent-forest">
+              <div class="kpi-label">CURRENT SPEED</div>
+              <div class="kpi-value" id="kpiSpeed">72.0 km/h</div>
+              <div class="kpi-note">Approaching vehicle speed</div>
+            </div>
+            <div class="kpi-card accent-emerald">
+              <div class="kpi-label">ADVISORY SPEED</div>
+              <div class="kpi-value" id="kpiAdvisory">—</div>
+              <div class="kpi-note">Physics stopping-distance limit</div>
+            </div>
+            <div class="kpi-card accent-amber">
+              <div class="kpi-label">STOPPING DISTANCE</div>
+              <div class="kpi-value" id="kpiStopDist">—</div>
+              <div class="kpi-note">Reaction + braking distance</div>
+            </div>
+            <div class="kpi-card accent-orange">
+              <div class="kpi-label">HAZARD DISTANCE</div>
+              <div class="kpi-value" id="kpiHazDist">—</div>
+              <div class="kpi-note">Active corridor separation</div>
+            </div>
+            <div class="kpi-card accent-burgundy">
+              <div class="kpi-label">STOPPING MARGIN</div>
+              <div class="kpi-value" id="kpiMargin">—</div>
+              <div class="kpi-note">Remaining buffer before hazard</div>
+            </div>
+            <div class="kpi-card accent-forest">
+              <div class="kpi-label">LEAD-TIME GAIN</div>
+              <div class="kpi-value" id="kpiLeadGain">—</div>
+              <div class="kpi-note">Earlier than local sightline</div>
+            </div>
+          </div>
+
+          <div class="grid-12 mt-md">
+            <!-- 3D CORRIDOR SIMULATION STAGE -->
+            <div class="card sim-hero-card">
+              <div class="card-header">
+                <div>
+                  <div class="card-eyebrow">CORRIDOR DIGITAL TWIN · 3D INTERACTIVE</div>
+                  <h2 id="scenarioTitle">Stationary Truck Beyond Blind Curve</h2>
+                </div>
+                <div class="pill-group">
+                  <span class="badge badge-neutral" id="routePill">Cooperative</span>
+                  <span class="badge badge-normal" id="riskPill">No valid warning</span>
+                </div>
+              </div>
+
+              <canvas id="roadCanvas" width="900" height="390"></canvas>
+              <div class="legend">
+                <span><i class="dot dot-vehicle"></i> 3D Vehicle</span>
+                <span><i class="dot dot-stop"></i> Stopping Distance</span>
+                <span><i class="dot dot-source"></i> Source Node</span>
+                <span><i class="dot dot-relay"></i> Helper Relay</span>
+                <span><i class="dot dot-hazard"></i> Hazard</span>
+                <span><i class="dot dot-vis"></i> Sightline</span>
+                <span style="margin-left:auto;color:var(--emerald);font-weight:600">Drag to orbit 3D</span>
+              </div>
+
+              <div class="filter-bar mt-sm">
+                <button id="btnStart" class="btn btn-primary">▶ Start</button>
+                <button id="btnPause" class="btn">Pause</button>
+                <button id="btnReset" class="btn">Reset</button>
+                <input type="range" id="rngScrub" class="scrubber" min="0" max="100" value="0" />
+                <select id="selPlaybackSpeed" class="mini-select">
+                  <option value="120">0.5×</option>
+                  <option value="65" selected>1×</option>
+                  <option value="32">2×</option>
+                </select>
+                <label class="toggle"><input type="checkbox" id="chkAudio" /> Audio</label>
+                <span class="mono sim-clock" id="simClock">t = 0.0 s</span>
+              </div>
+            </div>
+
+            <!-- SIDE CONTROLS COLUMN -->
+            <aside class="card controls-panel">
+              <div class="card-header">
+                <h3>Simulation Controls</h3>
+                <span class="badge badge-neutral">Deterministic</span>
+              </div>
+              <label>Scenario <select id="selScenario"></select></label>
+              <label>Communication Strategy
+                <select id="selMode">
+                  <option value="cooperative">Mode C — Cooperative (Direct + Relay)</option>
+                  <option value="direct">Mode B — Direct Only</option>
+                  <option value="local">Mode A — Local Perception Only</option>
+                </select>
+              </label>
+              <label>Channel Preset
+                <select id="selChannel">
+                  <option value="obstructed">Obstructed (Direct 35%, Relay 88%)</option>
+                  <option value="clear">Clear (Direct 92%, Relay 90%)</option>
+                  <option value="severe">Severe (Direct 10%, Relay 70%)</option>
+                  <option value="direct_outage">Direct Outage (Direct 0%, Relay 85%)</option>
+                  <option value="relay_failure">Relay Failure (Direct 40%, Relay 0%)</option>
+                </select>
+              </label>
+              <label>Vehicle Profile
+                <select id="selProfile">
+                  <option value="car">Passenger Car</option>
+                  <option value="two_wheeler">Two-Wheeler</option>
+                  <option value="heavy_truck">Heavy Truck</option>
+                </select>
+              </label>
+              <div class="slider-stack">
+                <label>Vehicle Speed <strong class="mono" id="lblSpeed">72 km/h</strong>
+                  <input type="range" id="rngSpeed" min="30" max="110" value="72" />
+                </label>
+                <label>Direct Link PDR <strong class="mono" id="lblDirectPdr">35%</strong>
+                  <input type="range" id="rngDirectPdr" min="0" max="100" value="35" />
+                </label>
+                <label>Relay Hop PDR <strong class="mono" id="lblRelayPdr">88%</strong>
+                  <input type="range" id="rngRelayPdr" min="0" max="100" value="88" />
+                </label>
+                <label>Reaction Time <strong class="mono" id="lblReact">1.5 s</strong>
+                  <input type="range" id="rngReact" min="0.8" max="2.5" step="0.1" value="1.5" />
+                </label>
+              </div>
+              <label>Random Seed <input type="number" id="numSeed" value="42" min="0" max="99999" /></label>
+              <button id="btnRunTrial" class="btn btn-primary full-width">Re-run Trial &amp; Update</button>
+              <div class="alert-item mt-sm" id="trialSummary"></div>
+            </aside>
+          </div>
+
+          <div class="explain-box mt-lg">
+            <strong>Model Disclaimer &amp; Governance</strong>
+            <p>Wireless links, vehicle dynamics, and stopping-distance advisories (<span class="mono">d_stop = v·t<sub>r</sub> + v² / 2μg</span>) are simplified software simulations — <em>not</em> physical RF measurements or validated for real-world driving. Absence of a warning does not confirm the road is safe.</p>
+          </div>
+        </section>
+
+        <!-- TAB 2: AI PERCEPTION -->
+        <section id="tab-perception" class="tab-panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-eyebrow">ROADSIDE CAMERA NODE</div>
+                  <h2>Hazard Perception &amp; ROI Frame</h2>
+                </div>
+                <span class="badge badge-elevated" id="perceptionModeBadge">Synthetic Fallback</span>
+              </div>
+              <canvas id="perceptionCanvas" width="880" height="500"></canvas>
+              <div class="filter-bar mt-md">
+                <button id="btnPercAuto" class="btn btn-primary">▶ Auto-Run</button>
+                <button id="btnPercStep" class="btn">Next Frame</button>
+                <button id="btnPercReset" class="btn">Reset</button>
+                <label class="btn file-btn">Upload Image <input type="file" id="inpImage" accept="image/*" hidden /></label>
+              </div>
+              <p class="muted mt-sm" id="perceptionNote">Loading perception runtime status…</p>
+            </div>
+            <div class="card">
+              <div class="card-eyebrow">PRISM-INSPIRED VERIFIER</div>
+              <h3>Temporal Reliability Check</h3>
+              <p class="muted">Lightweight sliding-window verifier requiring <strong>3 reliable hits in 4 frames</strong> before confirmation. Distinct from the full PRISM research framework.</p>
+              <div class="window-dots-wrap mt-md">
+                <span class="small muted">4-Frame Window:</span>
+                <div id="windowDots" class="window-dots"></div>
+              </div>
+              <table class="data-table mt-md">
+                <thead><tr><th>Track</th><th>Object</th><th class="num">Conf.</th><th>ROI</th><th>State</th></tr></thead>
+                <tbody id="percTableBody"></tbody>
+              </table>
+              <h4 class="mt-lg">Encoded 31-Byte Semantic Packet</h4>
+              <pre class="hex-box" id="percHexBox">Advance frames until hazard is confirmed…</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: COMMUNICATION MONITOR -->
+        <section id="tab-comms" class="tab-panel">
+          <div class="card mb-lg">
+            <div class="card-header">
+              <div>
+                <div class="card-eyebrow">COOPERATIVE LORAMESH TOPOLOGY</div>
+                <h2>Live Route &amp; Link Diagnostics</h2>
+              </div>
+              <span class="badge badge-normal" id="topoRouteBadge">Active Route: —</span>
+            </div>
+            <canvas id="topologyCanvas" width="960" height="210"></canvas>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Packet Inspector &amp; Compression</h3>
+              <p class="muted small mb-sm">Active Binary Packet (<strong id="commPktBytes">31</strong> bytes, big-endian <span class="mono">struct</span> + CRC-16/CCITT)</p>
+              <pre class="hex-box" id="commHexBox">—</pre>
+              <div class="explain-box mt-md">
+                <strong>Integrity vs Authentication</strong>
+                <p>CRC-16 detects accidental transmission corruption only — it is <em>not</em> cryptographic authentication.</p>
+              </div>
+              <table class="data-table mt-md">
+                <thead><tr><th>Representation</th><th class="num">Size</th><th class="num">Reduction</th><th class="num">Ratio</th></tr></thead>
+                <tbody id="payloadCompareBody"></tbody>
+              </table>
+            </div>
+            <div class="card">
+              <h3>Analytical LoRa Time-on-Air (IN 865–867 MHz)</h3>
+              <div class="inline-controls">
+                <label>SF <select id="selSf"><option value="7">SF7</option><option value="8">SF8</option><option value="9" selected>SF9</option><option value="10">SF10</option><option value="11">SF11</option><option value="12">SF12</option></select></label>
+                <label>BW <select id="selBw"><option value="125000" selected>125 kHz</option><option value="250000">250 kHz</option><option value="500000">500 kHz</option></select></label>
+                <label>CR <select id="selCr"><option value="1" selected>4/5</option><option value="2">4/6</option><option value="3">4/7</option><option value="4">4/8</option></select></label>
+                <button id="btnCalcToa" class="btn btn-accent">Calculate</button>
+              </div>
+              <div class="kpi-grid kpi-3 mt-md" id="toaResultGrid"></div>
+              <h4 class="mt-lg">Live Simulated Packet Log</h4>
+              <div class="log-box" id="packetLogBox"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: EVALUATION LAB -->
+        <section id="tab-eval" class="tab-panel">
+          <div class="kpi-grid kpi-4 mb-lg" id="evalHeadlineKpis"></div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-eyebrow">DETERMINISTIC MONTE CARLO BENCHMARK</div>
+                <h2>Experimental Results &amp; Plots</h2>
+              </div>
+              <span class="badge badge-normal" id="evalTrialsBadge">Loading…</span>
+            </div>
+            <p class="muted" id="evalNote">Results loaded directly from <span class="mono">results/benchmark_summary.json</span>.</p>
+            <div class="plot-grid mt-md">
+              <figure class="plot-card"><img src="/api/results/warning_distance_comparison.png?v=2" alt="Warning Distance Comparison" data-zoom="1" /><figcaption>Click to enlarge — Experiment 1: Early Warning Distance</figcaption></figure>
+              <figure class="plot-card"><img src="/api/results/pdr_comparison.png?v=2" alt="Packet Delivery Ratio Comparison" data-zoom="1" /><figcaption>Click to enlarge — Experiment 2: Delivery Reliability</figcaption></figure>
+              <figure class="plot-card"><img src="/api/results/lead_time_by_scenario.png?v=2" alt="Lead Time Gain by Scenario" data-zoom="1" /><figcaption>Click to enlarge — Experiment 1b: Lead-Time Gain</figcaption></figure>
+              <figure class="plot-card"><img src="/api/results/semantic_efficiency.png?v=2" alt="Semantic Payload Efficiency" data-zoom="1" /><figcaption>Click to enlarge — Experiment 3: Semantic Compression</figcaption></figure>
+            </div>
+            <h3 class="mt-lg">Aggregated Performance by Channel &amp; Mode</h3>
+            <table class="data-table mt-sm">
+              <thead><tr><th>Channel</th><th>Mode</th><th class="num">Delivery</th><th class="num">Before Local</th><th class="num">Warn Dist. (m)</th><th class="num">Lead Gain (s)</th><th class="num">Latency (ms)</th><th class="num">Mean Tx</th></tr></thead>
+              <tbody id="evalTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TAB 5: ARCHITECTURE -->
+        <section id="tab-arch" class="tab-panel">
+          <div class="card mb-lg">
+            <div class="card-header">
+              <div>
+                <div class="card-eyebrow">SYSTEM BLOCK DIAGRAM · END-TO-END</div>
+                <h2>Cooperative Semantic Road Safety Architecture</h2>
+              </div>
+              <span class="badge badge-normal">IN 865–867 MHz · Offline</span>
+            </div>
+
+            <svg viewBox="0 0 1120 285" class="arch-svg" role="img" aria-label="RoadMesh End-to-End Block Diagram">
+              <defs>
+                <marker id="arrForest" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b4332"/>
+                </marker>
+                <marker id="arrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#c85a32"/>
+                </marker>
+                <marker id="arrEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2d6a4f"/>
+                </marker>
+              </defs>
+
+              <!-- Zone 1: Roadside Source Node -->
+              <rect x="14" y="18" width="335" height="248" rx="14" fill="var(--bg-elevated)" stroke="#2d6a4f" stroke-width="1.8" stroke-dasharray="6 4"/>
+              <text x="30" y="42" font-size="11" font-weight="700" fill="#2d6a4f" letter-spacing="0.8">ROADSIDE SOURCE NODE (TX)</text>
+
+              <rect x="30" y="58" width="140" height="58" rx="9" fill="var(--bg-card)" stroke="#1b4332" stroke-width="1.5"/>
+              <text x="100" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">Camera / Dataset</text>
+              <text x="100" y="101" text-anchor="middle" font-size="10" fill="var(--text-muted)">Video · Image · Sim</text>
+
+              <rect x="192" y="58" width="140" height="58" rx="9" fill="var(--bg-card)" stroke="#1b4332" stroke-width="1.5"/>
+              <text x="262" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">YOLOv8 + ROI</text>
+              <text x="262" y="101" text-anchor="middle" font-size="10" fill="var(--text-muted)">Class &amp; Road Filter</text>
+
+              <rect x="30" y="148" width="140" height="62" rx="9" fill="var(--bg-card)" stroke="#c67a15" stroke-width="1.5"/>
+              <text x="100" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">3-of-4 Verifier</text>
+              <text x="100" y="192" text-anchor="middle" font-size="10" fill="var(--text-muted)">PRISM-Inspired Gate</text>
+
+              <rect x="192" y="148" width="140" height="62" rx="9" fill="#fff7ee" stroke="#c85a32" stroke-width="1.8"/>
+              <text x="262" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#c2591a">Semantic Encoder</text>
+              <text x="262" y="192" text-anchor="middle" font-size="10" fill="#7c2d12">31B Struct + CRC-16</text>
+
+              <text x="182" y="242" text-anchor="middle" font-size="10" fill="var(--text-muted)">No raw video transmitted over RF</text>
+
+              <line x1="170" y1="87" x2="189" y2="87" stroke="#1b4332" stroke-width="2" marker-end="url(#arrForest)"/>
+              <path d="M 262 116 L 262 132 L 100 132 L 100 145" fill="none" stroke="#1b4332" stroke-width="2" marker-end="url(#arrForest)"/>
+              <line x1="170" y1="179" x2="189" y2="179" stroke="#c85a32" stroke-width="2" marker-end="url(#arrOrange)"/>
+
+              <!-- Zone 2: Cooperative LoRaMesh Wireless Layer -->
+              <rect x="385" y="18" width="350" height="248" rx="14" fill="var(--bg-elevated)" stroke="#c85a32" stroke-width="1.8" stroke-dasharray="6 4"/>
+              <text x="401" y="42" font-size="11" font-weight="700" fill="#c2591a" letter-spacing="0.8">COOPERATIVE LORAMESH (SIMULATED)</text>
+
+              <!-- Apex Helper Relay -->
+              <rect x="478" y="60" width="164" height="62" rx="10" fill="#fff7ee" stroke="#c85a32" stroke-width="2"/>
+              <text x="560" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2591a">Helper Relay (RL)</text>
+              <text x="560" y="104" text-anchor="middle" font-size="10" fill="#7c2d12">Curve Apex · Hop 0 → 1</text>
+
+              <!-- Blind curve obstacle badge -->
+              <rect x="488" y="198" width="144" height="44" rx="8" fill="#fef2f2" stroke="#7f1d1d" stroke-width="1.3"/>
+              <text x="560" y="218" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7f1d1d">Blind-Curve Hill</text>
+              <text x="560" y="233" text-anchor="middle" font-size="9.5" fill="#991b1b">Direct LOS Obstructed</text>
+
+              <!-- Arrows TX -> Relay -> RX -->
+              <path d="M 332 168 C 390 120, 425 91, 474 91" fill="none" stroke="#c85a32" stroke-width="2.4" marker-end="url(#arrOrange)"/>
+              <text x="402" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c2591a">31B H0</text>
+              <path d="M 642 91 C 690 91, 725 120, 782 168" fill="none" stroke="#2d6a4f" stroke-width="2.4" marker-end="url(#arrEmerald)"/>
+              <text x="714" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2d6a4f">31B H1</text>
+
+              <!-- Direct link (dashed) -->
+              <line x1="332" y1="179" x2="782" y2="179" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrForest)"/>
+              <text x="560" y="170" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-secondary)">Direct Link (Mode B / Backup)</text>
+
+              <!-- Zone 3: Receiver Vehicle / Roadside VMS -->
+              <rect x="771" y="18" width="335" height="248" rx="14" fill="var(--bg-elevated)" stroke="#1b4332" stroke-width="1.8" stroke-dasharray="6 4"/>
+              <text x="787" y="42" font-size="11" font-weight="700" fill="#1b4332" letter-spacing="0.8">RECEIVER VEHICLE / VMS (RX)</text>
+
+              <rect x="787" y="58" width="140" height="58" rx="9" fill="var(--bg-card)" stroke="#1b4332" stroke-width="1.5"/>
+              <text x="857" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">Packet Decoder</text>
+              <text x="857" y="101" text-anchor="middle" font-size="10" fill="var(--text-muted)">CRC-16 Check</text>
+
+              <rect x="949" y="58" width="140" height="58" rx="9" fill="var(--bg-card)" stroke="#1b4332" stroke-width="1.5"/>
+              <text x="1019" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">Relevance Filter</text>
+              <text x="1019" y="101" text-anchor="middle" font-size="10" fill="var(--text-muted)">Road / Dir / TTL / Dup</text>
+
+              <rect x="787" y="148" width="140" height="62" rx="9" fill="var(--bg-card)" stroke="#c67a15" stroke-width="1.5"/>
+              <text x="857" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">Speed Advisory</text>
+              <text x="857" y="192" text-anchor="middle" font-size="10" fill="var(--text-muted)">d = v·tᵣ + v² / 2μg</text>
+
+              <rect x="949" y="148" width="140" height="62" rx="9" fill="#1b4332" stroke="#1b4332" stroke-width="1.5"/>
+              <text x="1019" y="174" text-anchor="middle" font-size="12" font-weight="700" fill="#fffdf9">VMS &amp; Alerts</text>
+              <text x="1019" y="192" text-anchor="middle" font-size="10" fill="#d3dcc7">LED Sign · Audio · UI</text>
+
+              <text x="938" y="242" text-anchor="middle" font-size="10" fill="var(--text-muted)">Advisory-only · Never auto-brakes</text>
+
+              <line x1="927" y1="87" x2="946" y2="87" stroke="#1b4332" stroke-width="2" marker-end="url(#arrForest)"/>
+              <path d="M 1019 116 L 1019 132 L 857 132 L 857 145" fill="none" stroke="#1b4332" stroke-width="2" marker-end="url(#arrForest)"/>
+              <line x1="927" y1="179" x2="946" y2="179" stroke="#c85a32" stroke-width="2" marker-end="url(#arrOrange)"/>
+            </svg>
+          </div>
+
+          <!-- 31-BYTE BINARY SEMANTIC PACKET FRAME DIAGRAM -->
+          <div class="card mb-lg">
+            <div class="card-header">
+              <div>
+                <div class="card-eyebrow">BINARY PROTOCOL LAYOUT · !BIBHbfBBHdHBBH</div>
+                <h3>31-Byte Semantic Hazard Packet Structure</h3>
+              </div>
+              <span class="badge badge-elevated">87.3% smaller than JSON</span>
+            </div>
+            <div class="packet-strip">
+              <div class="pkt-field pkt-sm"><strong>Ver</strong><span>1B</span></div>
+              <div class="pkt-field pkt-md"><strong>Event ID</strong><span>4B</span></div>
+              <div class="pkt-field pkt-sm"><strong>Haz</strong><span>1B</span></div>
+              <div class="pkt-field pkt-sm"><strong>Road</strong><span>2B</span></div>
+              <div class="pkt-field pkt-sm"><strong>Dir</strong><span>1B</span></div>
+              <div class="pkt-field pkt-md"><strong>Station (m)</strong><span>4B</span></div>
+              <div class="pkt-field pkt-sm"><strong>Sev</strong><span>1B</span></div>
+              <div class="pkt-field pkt-sm"><strong>State</strong><span>1B</span></div>
+              <div class="pkt-field pkt-sm"><strong>Conf</strong><span>2B</span></div>
+              <div class="pkt-field pkt-lg"><strong>Timestamp (float64)</strong><span>8B</span></div>
+              <div class="pkt-field pkt-sm"><strong>TTL</strong><span>2B</span></div>
+              <div class="pkt-field pkt-sm"><strong>Hop</strong><span>1B</span></div>
+              <div class="pkt-field pkt-sm"><strong>Flg</strong><span>1B</span></div>
+              <div class="pkt-field pkt-crc"><strong>CRC-16</strong><span>2B</span></div>
+            </div>
+            <p class="muted small mt-sm">CRC-16/CCITT detects accidental transmission corruption only — it is <em>not</em> cryptographic authentication (Ed25519 / HMAC-SHA256 planned for field deployment).</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-eyebrow">PHASE 1 — IMMEDIATE ADOPTION</div>
+              <h3>Roadside-to-Roadside Warning Board</h3>
+              <ul class="clean-list">
+                <li>Camera node detects hazards beyond blind curves or village crossings.</li>
+                <li>Relays compact 31-byte packet over sub-GHz LoRaMesh without cellular coverage.</li>
+                <li>Triggers a <strong>solar-powered dynamic amber LED sign</strong> before the curve — <em>no in-vehicle OBU required on Day 1</em>.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-eyebrow">PHASE 2 — HARDWARE &amp; HARDENING</div>
+              <h3>Field Pilot Roadmap</h3>
+              <ul class="clean-list">
+                <li>Swap simulator adapter for <strong>Raspberry Pi 5 / ESP32 + EBYTE E22 SX1262</strong>, GPS/GNSS, MPU6050, OLED &amp; buzzer.</li>
+                <li>Upgrade CRC-16 to <strong>Ed25519 / HMAC-SHA256</strong> with monotonic nonces to prevent spoofed hazard alerts.</li>
+                <li>Validate on real Indian traffic/livestock datasets and closed-track trials before any public-road use.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden><img id="lightboxImg" src="" alt="Enlarged plot" /></div>
+  <script src="/static/app.js?v=9"></script>
+</body>
+</html>

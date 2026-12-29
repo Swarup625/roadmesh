@@ -1,0 +1,83 @@
+# RoadMesh Configuration
+project:
+  name: RoadMesh
+  version: "1.0.0"
+  mode: simulation
+  region: "IN_865_867_MHZ"
+
+simulation:
+  dt_seconds: 0.1
+  max_duration_seconds: 35.0
+  default_random_seed: 42
+  default_scenario: blind_curve_truck
+  default_comm_mode: cooperative
+
+lora_phy:
+  spreading_factor: 9       # SF7-SF12
+  bandwidth_hz: 125000      # 125 kHz (typical India 865-867 MHz ISM)
+  coding_rate: 1            # 1 -> 4/5, 2 -> 4/6, 3 -> 4/7, 4 -> 4/8
+  preamble_symbols: 8
+  explicit_header: true
+  crc_enabled: true
+  low_data_rate_optimize: false
+
+channels:
+  clear:
+    direct_pdr: 0.92
+    relay_hop_pdr: 0.90
+    base_latency_ms: 110
+    jitter_ms: 35
+  obstructed:
+    direct_pdr: 0.35
+    relay_hop_pdr: 0.88
+    base_latency_ms: 140
+    jitter_ms: 55
+  severe:
+    direct_pdr: 0.10
+    relay_hop_pdr: 0.70
+    base_latency_ms: 185
+    jitter_ms: 80
+  direct_outage:
+    direct_pdr: 0.00
+    relay_hop_pdr: 0.85
+    base_latency_ms: 145
+    jitter_ms: 50
+  relay_failure:
+    direct_pdr: 0.40
+    relay_hop_pdr: 0.00
+    base_latency_ms: 130
+    jitter_ms: 45
+
+reliability:
+  window_size: 4
+  min_hits: 3
+  confirm_confidence: 0.55
+  precaution_confidence: 0.40
+  event_expiry_seconds: 8.0
+  dedup_station_window_m: 15.0
+
+risk_model:
+  gravity_mps2: 9.81
+  default_reaction_time_s: 1.5
+  default_safety_buffer_m: 8.0
+  vehicle_profiles:
+    car:
+      label: "Passenger Car"
+      reaction_time_s: 1.5
+      friction_multiplier: 1.0
+      buffer_m: 8.0
+    two_wheeler:
+      label: "Two-Wheeler"
+      reaction_time_s: 1.35
+      friction_multiplier: 0.82
+      buffer_m: 10.0
+    heavy_truck:
+      label: "Heavy Truck"
+      reaction_time_s: 1.8
+      friction_multiplier: 0.68
+      buffer_m: 14.0
+
+benchmark:
+  seeds_per_config: 300
+  retransmit_interval_s: 0.8
+  max_retransmissions: 4
